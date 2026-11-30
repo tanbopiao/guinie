@@ -47,5 +47,38 @@ class T(unittest.TestCase):
         with self.assertRaises(ValueError):
             g.register("同规", lambda t: (False, ""))
 
+    def test_describe_reports_rule_count(self):
+        g = Gate()
+        g.register("甲", lambda t: (True, ""))
+        d = g.describe()
+        self.assertEqual(d["name"], "guinie")
+        self.assertEqual(d["rules"], 1)
+
+    def test_non_callable_register_rejected(self):
+        g = Gate()
+        with self.assertRaises(TypeError):
+            g.register("坏规", "not-callable")
+
+    def test_version_equal_passes(self):
+        ok, _ = Gate.version_monotonic("1.2.3", "1.2.3")
+        self.assertTrue(ok)
+
+    def test_version_int_input_rejected(self):
+        ok, detail = Gate.version_monotonic("1.0", 2)
+        self.assertFalse(ok)
+        self.assertIn("不可解析", detail)
+
+    def test_report_notes_are_strings(self):
+        g = Gate()
+        g.register("计数", lambda t: (True, 42))
+        r = g.run_all("x")
+        self.assertIsInstance(r["passed"][0]["note"], str)
+
+    def test_rules_only_grow(self):
+        g = Gate()
+        before = len(g.rules)
+        g.register("新规", lambda t: (True, ""))
+        self.assertEqual(len(g.rules), before + 1)
+
 if __name__ == "__main__":
     unittest.main()
