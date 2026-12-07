@@ -52,3 +52,16 @@ report = g.run_all("1.2.0")   # {"passed": [...], "failed": [...], "ok": True}
 
 - **保存价值**：圭臬是「统一标尺」的最小实现——任何质量约束都能落成一条 `(ok, note)` 规则挂进同一道门，门禁语义（只增不覆盖、崩坏计败、版本单调）全部可单测验证。
 - **利用方案**：①直接作各仓发布前准入的 L0 门禁内核（密钥闸、测试闸、版本闸各登记一条规则）；②与 verifyone（聚合验证）、luoshu（守恒校验）同谱互补：verifyone 管「结果对不对」，guinie 管「放行不放行」；③规则即函数的接口让新约束零成本接入，不须改门禁本体。
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">
+  🌐 <a href="https://www.huodouai.com">火斗云智 AIOS · 官网</a> ｜
+  🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope</a> ｜
+  🧭 <a href="https://github.com/tanbopiao#从这里开始--start-here">更多作品 · 门面导航</a>
+</p>
+
+<p align="center"><sub>Portal links auto-appended · 只增不覆盖 · Powered by YUANSHU</sub></p>
+<!-- PORTAL:END -->
